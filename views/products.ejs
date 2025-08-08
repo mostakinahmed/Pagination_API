@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <div class="max-w-4xl mx-auto mt-10">
+      <h2 class="text-2xl font-bold mb-4">Product List</h2>
+
+      <% if (products.length === 0) { %>
+      <p>No products available.</p>
+      <% } else { %>
+      <table class="w-full border-collapse border border-gray-300">
+        <thead>
+          <tr class="bg-gray-100">
+            <th class="border border-gray-300 px-4 py-2">S/N</th>
+            <th class="border border-gray-300 px-4 py-2">Name</th>
+            <th class="border border-gray-300 px-4 py-2">Price</th>
+            <th class="border border-gray-300 px-4 py-2">Age</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% products.forEach((product, index) => { %>
+          <tr class="hover:bg-gray-50">
+            <td class="border border-gray-300 px-8 py-2 text-center">
+              <%= startingIndex + index + 1 %>
+            </td>
+            <td class="border border-gray-300 px-4 py-2">
+              <%= product.name %>
+            </td>
+            <td class="border border-gray-300 px-4 py-2 text-center">
+              Tk. <%= product.price %>
+            </td>
+            <td class="border border-gray-300 px-4 py-2 text-center">
+              <%= product.age %>
+            </td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      <% } %>
+    </div>
+
+    <div class="flex justify-center space-x-4 mt-6">
+      <% if (currentPage > 1) { %>
+      <a
+        href="/products?page=<%= currentPage - 1 %>&limit=<%= limit %>"
+        class="px-3 py-1 bg-gray-200 rounded"
+        >Prev</a
+      >
+      <% } %> <% for (let i = 1; i <= totalPages; i++) { %>
+      <a
+        href="/products?page=<%= i %>&limit=<%= limit %>"
+        class="px-3 py-1 rounded <%= i === currentPage ? 'bg-blue-600 text-white' : 'bg-gray-200' %>"
+      >
+        <%= i %>
+      </a>
+      <% } %> <% if (currentPage < totalPages) { %>
+      <a
+        href="/products?page=<%= currentPage + 1 %>&limit=<%= limit %>"
+        class="px-3 py-1 bg-gray-200 rounded"
+        >Next</a
+      >
+      <% } %>
+    </div>
+  </body>
+</html>
